@@ -11,10 +11,6 @@
 
 原项目及修改版源码按 [Apache License 2.0](LICENSE) 提供。
 
-## 断点续跑演示
-
-[在线播放（39 秒）](https://shasha175031.github.io/LiuSha-AgentLab/) · 固定测试题演示。第 9 秒查看第四题，第 21 秒点击 Retry，第 26 秒查看恢复后的第五题。
-
 ## 实验记录
 
 - [知识库补查](records/rag-pruning-case.json) · 首轮候选、补查轨迹、最终页码与回答
