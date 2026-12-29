@@ -1,0 +1,1808 @@
+[
+  {
+    "variant": "baseline",
+    "review": false,
+    "handoff": {
+      "source_count": 25,
+      "chars": 1079
+    },
+    "model": "deepseek-v4.1-flash-1214",
+    "kb": "ml_full_faiss",
+    "prompt": "根据当前知识库的《机器学习》第4章，出5道简单多选题，按以下顺序每个考点恰好出一道，避免重复：决策树基本流程与停止划分条件；信息熵与样本纯度；信息增益与 ID3 划分；增益率与 C4.5 划分；基尼指数与 CART 划分。每题四个独立选项，2或3项正确，附逐项解析。",
+    "seconds": 143.37,
+    "calls": 29,
+    "tokens": 220897,
+    "llm_tokens": 220897,
+    "estimates": 0,
+    "summary": {
+      "success": true,
+      "source": "topic",
+      "requested": 5,
+      "template_count": 5,
+      "completed": 5,
+      "failed": 0,
+      "results": [
+        {
+          "question_id": "q_1",
+          "question": "关于决策树的基本流程、递归划分的停止条件以及剪枝，下列说法正确的是（请选择所有正确选项）：",
+          "question_type": "multi_choice",
+          "options": {
+            "A": "根结点包含样本全集，其他每个内部结点对应一个属性测试，叶结点对应决策结果",
+            "B": "若当前结点包含的样本已全属于同一类别，则无需继续划分，应将该结点标记为叶结点",
+            "C": "决策树只能使用后剪枝，即先由训练集生成一棵完整的决策树，再自底向上考察非叶结点",
+            "D": "只要当前结点所含样本不全属于同一类别，就必须一直划分到每个叶结点只含一个样本为止"
+          },
+          "correct_answer": "A,B",
+          "explanation": "A 正确：决策树学习遵循“分而治之”策略，根结点包含样本全集，其他每个结点对应一个属性测试，样本集合按测试结果被划分到子结点，叶结点对应决策结果，从根到叶的路径是一条判定测试序列。\n\nB 正确：在决策树基本算法中，递归返回的情形之一就是当前结点所含样本已全属于同一类别，此时无需再划分，直接把该结点标记为叶结点（另两种情形是：属性集为空或所有样本在所有属性上取值相同而无法划分；当前结点样本集合为空）。\n\nC 错误：剪枝的基本策略有“预剪枝”和“后剪枝”两种。预剪枝在决策树生成过程中先做估计，若当前结点的划分不能带来泛化性能提升，则停止划分并把它标记为叶结点；后剪枝才是先生成完整决策树、再自底向上将子树替换为叶结点。二者都是对付过拟合的手段，并非只能用后剪枝。\n\nD 错误：划分并不会一直进行到每个叶结点只含一个样本——属性集为空、样本无法划分、样本集合为空等情形都会使递归返回；而把训练样本尽可能分纯的不断划分反而会导致过拟合，这正是需要剪枝的原因。"
+        },
+        {
+          "question_id": "q_2",
+          "question": "关于信息熵的定义与性质，下列说法正确的有（请选择所有正确选项）：",
+          "question_type": "multi_choice",
+          "options": {
+            "A": "信息熵越大，样本集合的纯度越高。",
+            "B": "当样本集合中所有样本都属于同一类别时，信息熵为 0。",
+            "C": "信息熵越小，通常表示样本集合的纯度越高。",
+            "D": "在二分类问题中，当两类样本各占一半时，信息熵达到最大值。"
+          },
+          "correct_answer": "B,C,D",
+          "explanation": "A 错误：信息熵越大表示样本集合越混乱、纯度越低；B 正确：样本全部属于同一类别时不存在不确定性，信息熵为 0；C 正确：信息熵可用于度量样本集合的纯度，熵越小通常纯度越高；D 正确：二分类且两类样本各占一半时，信息熵取得最大值。"
+        },
+        {
+          "question_id": "q_3",
+          "question": "关于信息增益的计算方式以及 ID3 决策树的划分属性选择准则，下列说法正确的有（请选择所有正确选项）：",
+          "question_type": "multi_choice",
+          "options": {
+            "A": "信息增益等于划分前样本集的信息熵，减去按该属性划分后各分支子集信息熵的加权和，权重为该分支样本数占原样本集的比例",
+            "B": "ID3 决策树在结点划分时，选择使信息增益最大的属性作为该结点的划分属性",
+            "C": "信息增益越大，说明用该属性划分后得到的各分支结点包含的样本数越多",
+            "D": "计算划分后的信息熵时，各分支子集的信息熵直接相加即可，不必按分支样本数量加权"
+          },
+          "correct_answer": "A,B",
+          "explanation": "A 正确：按教材式(4.2)，$\\mathrm{Gain}(D,a)=\\mathrm{Ent}(D)-\\sum_{v=1}^{V}\\frac{|D^{v}|}{|D|}\\mathrm{Ent}(D^{v})$，即划分前数据集 $D$ 的信息熵减去各分支子集 $D^{v}$ 信息熵的加权和，权重 $|D^{v}|/|D|$ 体现“样本数越多的分支结点影响越大” [机器学习]。\n\nB 正确：信息增益越大意味着用该属性划分所获得的“纯度提升”越大，因此 ID3 决策树以信息增益为准则，在候选属性中选择 $a_*=\\arg\\max_{a\\in A}\\mathrm{Gain}(D,a)$ [同上]。\n\nC 错误：信息增益度量的是划分前后**纯度提升的大小**，而不是分支样本数的多少；一个属性取值很多、各分支样本很多，若纯度没有提升，信息增益反而可能很小。\n\nD 错误：不同分支结点包含的样本数不同，必须先赋予权重 $|D^{v}|/|D|$ 再求和；若直接相加，会把只有一两个样本的分支与包含大量样本的分支同等看待，从而高估划分效果（例如把每个样本单独成一支时，各分支熵为 0，直接相加也无法正确反映整体纯度）。"
+        },
+        {
+          "question_id": "q_4",
+          "question": "关于增益率（gain ratio）这一划分准则以及 C4.5 决策树对划分属性的选择方式，下列说法正确的有（请选择所有正确选项）：",
+          "question_type": "multi_choice",
+          "options": {
+            "A": "增益率等于信息增益除以属性 a 的固有值 IV(a)，而 IV(a) 本质上是按属性 a 各取值上的样本比例所算出的信息熵",
+            "B": "属性 a 的可能取值数目越多（即 V 越大），其固有值 IV(a) 通常也越大",
+            "C": "增益率准则对可取值数目较少的属性有所偏好，因此 C4.5 先从候选属性中找出信息增益高于平均水平的属性，再从中选择增益率最高的",
+            "D": "因为信息增益偏爱可取值数目较多的属性，C4.5 直接在所有候选属性中选择增益率最大的那一个作为划分属性"
+          },
+          "correct_answer": "A,B,C",
+          "explanation": "逐项判断如下：\n- A 正确。教材给出 Gain_ratio(D,a)=Gain(D,a)/IV(a)，其中 IV(a)=-Σ(|D^v|/|D|)log₂(|D^v|/|D|)，形式上正是按属性 a 各取值所占比例如同一个分布来计算的信息熵 [机器学习 相关段落]。\n- B 正确。属性 a 的可能取值数目越多（V 越大），按各取值比例算出的固有值 IV(a) 通常越大，例如西瓜数据集 2.0 上颜色（V=3）的固有值 1.580 大于二值属性的 0.874，而取值多达 17 个的编号属性其固有值达 4.088。\n- C 正确。信息增益准则偏好可取值数目较多的属性；增益率用固有值做分母，反过来对可取值数目较少的属性有所偏好，所以 C4.5 并不直接选增益率最大者，而是采用启发式：先从候选划分属性中找出信息增益高于平均水平的属性，再从中选择增益率最高的。\n- D 错误。它把前提说反了（受偏好的是信息增益而非增益率），并且 C4.5 恰恰不是直接选增益率最大的属性，而是要先经过“信息增益高于平均水平”这道筛选，以避免增益率对取值少的属性的偏好。"
+        },
+        {
+          "question_id": "q_5",
+          "question": "关于基尼值（Gini）、属性的基尼指数（Gini index）以及 CART 决策树的划分属性选择，下列说法正确的有（请选择所有正确选项）：",
+          "question_type": "multi_choice",
+          "options": {
+            "A": "对数据集 $D$，$\\mathrm{Gini}(D)=1-\\sum_{k} p_k^{2}$；$\\mathrm{Gini}(D)$ 越小，说明数据集 $D$ 的纯度越高",
+            "B": "$\\mathrm{Gini}(D)$ 反映了从 $D$ 中随机抽取两个样本、其类别标记不一致的概率；当 $D$ 中所有样本都属于同一类别时 $\\mathrm{Gini}(D)=0$",
+            "C": "属性 $a$ 的基尼指数是划分后各子集基尼值按 $|D^{v}|/|D|$ 加权求和得到的；CART 在候选属性中选择基尼指数最小的属性作为最优划分属性",
+            "D": "属性 $a$ 的基尼指数越大，说明按 $a$ 划分后各子集纯度越高，因此 CART 应选择基尼指数最大的属性作为最优划分属性"
+          },
+          "correct_answer": "A,B,C",
+          "explanation": "逐项说明：\n\n- **A 正确**：CART 用基尼值度量数据集纯度，定义为 $\\mathrm{Gini}(D)=\\sum_{k}\\sum_{k'\\neq k}p_k p_{k'}=1-\\sum_{k}p_k^{2}$，基尼值越小表示纯度越高。\n- **B 正确**：基尼值的直观含义就是“从 $D$ 中随机抽取两个样本、类别标记不一致的概率”；若集合中所有样本同类，则某个 $p_k=1$、其余为 0，此时 $\\mathrm{Gini}(D)=1-1=0$，纯度最高。\n- **C 正确**：属性 $a$ 的基尼指数定义为 $\\mathrm{Gini\\_index}(D,a)=\\sum_{v=1}^{V}\\frac{|D^{v}|}{|D|}\\mathrm{Gini}(D^{v})$，即划分后各子集基尼值按子集样本占比加权求和；CART 的划分准则正是 $a_*=\\arg\\min_{a\\in A}\\mathrm{Gini\\_index}(D,a)$，选基尼指数最小者。\n- **D 错误**：把方向说反了。基尼指数越大意味着划分后子集越不纯，CART 选择的是基尼指数**最小**的属性，而不是最大的。"
+        }
+      ]
+    },
+    "spans": [
+      {
+        "name": "quiz.explore",
+        "call_start": 0,
+        "seconds": 59.442,
+        "call_end": 14
+      },
+      {
+        "name": "agent.tool",
+        "call_start": 1,
+        "seconds": 4.641,
+        "call_end": 1
+      },
+      {
+        "name": "rag.search",
+        "call_start": 1,
+        "seconds": 4.63,
+        "call_end": 1
+      },
+      {
+        "name": "agent.tool",
+        "call_start": 1,
+        "seconds": 3.76,
+        "call_end": 1
+      },
+      {
+        "name": "rag.search",
+        "call_start": 1,
+        "seconds": 3.76,
+        "call_end": 1
+      },
+      {
+        "name": "embedding.batch",
+        "call_start": 1,
+        "usage_details": {
+          "input": 26
+        },
+        "seconds": 2.917,
+        "call_end": 1
+      },
+      {
+        "name": "embedding.batch",
+        "call_start": 1,
+        "usage_details": {
+          "input": 17
+        },
+        "seconds": 3.172,
+        "call_end": 1
+      },
+      {
+        "name": "agent.tool",
+        "call_start": 5,
+        "seconds": 0.597,
+        "call_end": 5
+      },
+      {
+        "name": "rag.search",
+        "call_start": 5,
+        "seconds": 0.597,
+        "call_end": 5
+      },
+      {
+        "name": "agent.tool",
+        "call_start": 5,
+        "seconds": 0.25,
+        "call_end": 5
+      },
+      {
+        "name": "rag.search",
+        "call_start": 5,
+        "seconds": 0.25,
+        "call_end": 5
+      },
+      {
+        "name": "embedding.batch",
+        "call_start": 5,
+        "usage_details": {
+          "input": 25
+        },
+        "seconds": 0.499,
+        "call_end": 5
+      },
+      {
+        "name": "embedding.batch",
+        "call_start": 5,
+        "usage_details": {
+          "input": 20
+        },
+        "seconds": 0.211,
+        "call_end": 5
+      },
+      {
+        "name": "agent.tool",
+        "call_start": 9,
+        "seconds": 0.313,
+        "call_end": 9
+      },
+      {
+        "name": "rag.search",
+        "call_start": 9,
+        "seconds": 0.313,
+        "call_end": 9
+      },
+      {
+        "name": "embedding.batch",
+        "call_start": 9,
+        "usage_details": {
+          "input": 47
+        },
+        "seconds": 0.234,
+        "call_end": 9
+      },
+      {
+        "name": "quiz.plan",
+        "call_start": 14,
+        "seconds": 4.552,
+        "call_end": 15
+      },
+      {
+        "name": "quiz.question",
+        "call_start": 15,
+        "metadata": {
+          "question_id": "q_1",
+          "validation_passed": true
+        },
+        "seconds": 16.295,
+        "call_end": 18
+      },
+      {
+        "name": "quiz.generate",
+        "call_start": 15,
+        "seconds": 16.287,
+        "call_end": 18
+      },
+      {
+        "name": "agent.tool",
+        "call_start": 17,
+        "seconds": 0.321,
+        "call_end": 17
+      },
+      {
+        "name": "rag.search",
+        "call_start": 17,
+        "seconds": 0.32,
+        "call_end": 17
+      },
+      {
+        "name": "embedding.batch",
+        "call_start": 17,
+        "usage_details": {
+          "input": 39
+        },
+        "seconds": 0.237,
+        "call_end": 17
+      },
+      {
+        "name": "quiz.validate",
+        "call_start": 18,
+        "output": {
+          "issues": []
+        },
+        "seconds": 0.001,
+        "call_end": 18
+      },
+      {
+        "name": "quiz.question",
+        "call_start": 18,
+        "metadata": {
+          "question_id": "q_2",
+          "validation_passed": true
+        },
+        "seconds": 20.118,
+        "call_end": 22
+      },
+      {
+        "name": "quiz.generate",
+        "call_start": 18,
+        "seconds": 16.022,
+        "call_end": 21
+      },
+      {
+        "name": "agent.tool",
+        "call_start": 20,
+        "seconds": 0.347,
+        "call_end": 20
+      },
+      {
+        "name": "rag.search",
+        "call_start": 20,
+        "seconds": 0.347,
+        "call_end": 20
+      },
+      {
+        "name": "agent.tool",
+        "call_start": 20,
+        "seconds": 0.54,
+        "call_end": 20
+      },
+      {
+        "name": "rag.search",
+        "call_start": 20,
+        "seconds": 0.54,
+        "call_end": 20
+      },
+      {
+        "name": "embedding.batch",
+        "call_start": 20,
+        "usage_details": {
+          "input": 21
+        },
+        "seconds": 0.247,
+        "call_end": 20
+      },
+      {
+        "name": "embedding.batch",
+        "call_start": 20,
+        "usage_details": {
+          "input": 20
+        },
+        "seconds": 0.507,
+        "call_end": 20
+      },
+      {
+        "name": "quiz.validate",
+        "call_start": 21,
+        "output": {
+          "issues": [
+            "missing_question",
+            "missing_correct_answer",
+            "missing_explanation",
+            "choice_options_must_be_a_to_d",
+            "multi_choice_answer_must_have_two_or_three_distinct_option_keys"
+          ]
+        },
+        "seconds": 0.0,
+        "call_end": 21
+      },
+      {
+        "name": "quiz.repair",
+        "call_start": 21,
+        "seconds": 4.09,
+        "call_end": 22
+      },
+      {
+        "name": "quiz.repair_attempt",
+        "call_start": 21,
+        "output": {
+          "finish_reason": "stop",
+          "parse_status": "parsed",
+          "stream_idle_timeout": false
+        },
+        "seconds": 4.09,
+        "call_end": 22
+      },
+      {
+        "name": "quiz.validate",
+        "call_start": 22,
+        "output": {
+          "issues": []
+        },
+        "seconds": 0.0,
+        "call_end": 22
+      },
+      {
+        "name": "quiz.question",
+        "call_start": 22,
+        "metadata": {
+          "question_id": "q_3",
+          "validation_passed": true
+        },
+        "seconds": 11.449,
+        "call_end": 24
+      },
+      {
+        "name": "quiz.generate",
+        "call_start": 22,
+        "seconds": 11.444,
+        "call_end": 24
+      },
+      {
+        "name": "agent.tool",
+        "call_start": 23,
+        "seconds": 0.29,
+        "call_end": 23
+      },
+      {
+        "name": "rag.search",
+        "call_start": 23,
+        "seconds": 0.29,
+        "call_end": 23
+      },
+      {
+        "name": "agent.tool",
+        "call_start": 23,
+        "seconds": 0.522,
+        "call_end": 23
+      },
+      {
+        "name": "rag.search",
+        "call_start": 23,
+        "seconds": 0.522,
+        "call_end": 23
+      },
+      {
+        "name": "embedding.batch",
+        "call_start": 23,
+        "usage_details": {
+          "input": 21
+        },
+        "seconds": 0.206,
+        "call_end": 23
+      },
+      {
+        "name": "embedding.batch",
+        "call_start": 23,
+        "usage_details": {
+          "input": 33
+        },
+        "seconds": 0.495,
+        "call_end": 23
+      },
+      {
+        "name": "quiz.validate",
+        "call_start": 24,
+        "output": {
+          "issues": []
+        },
+        "seconds": 0.0,
+        "call_end": 24
+      },
+      {
+        "name": "quiz.question",
+        "call_start": 24,
+        "metadata": {
+          "question_id": "q_4",
+          "validation_passed": true
+        },
+        "seconds": 18.621,
+        "call_end": 27
+      },
+      {
+        "name": "quiz.generate",
+        "call_start": 24,
+        "seconds": 18.617,
+        "call_end": 27
+      },
+      {
+        "name": "agent.tool",
+        "call_start": 26,
+        "seconds": 0.275,
+        "call_end": 26
+      },
+      {
+        "name": "rag.search",
+        "call_start": 26,
+        "seconds": 0.274,
+        "call_end": 26
+      },
+      {
+        "name": "embedding.batch",
+        "call_start": 26,
+        "usage_details": {
+          "input": 28
+        },
+        "seconds": 0.198,
+        "call_end": 26
+      },
+      {
+        "name": "quiz.validate",
+        "call_start": 27,
+        "output": {
+          "issues": []
+        },
+        "seconds": 0.0,
+        "call_end": 27
+      },
+      {
+        "name": "quiz.question",
+        "call_start": 27,
+        "metadata": {
+          "question_id": "q_5",
+          "validation_passed": true
+        },
+        "seconds": 11.519,
+        "call_end": 29
+      },
+      {
+        "name": "quiz.generate",
+        "call_start": 27,
+        "seconds": 11.515,
+        "call_end": 29
+      },
+      {
+        "name": "agent.tool",
+        "call_start": 28,
+        "seconds": 0.24,
+        "call_end": 28
+      },
+      {
+        "name": "rag.search",
+        "call_start": 28,
+        "seconds": 0.239,
+        "call_end": 28
+      },
+      {
+        "name": "embedding.batch",
+        "call_start": 28,
+        "usage_details": {
+          "input": 24
+        },
+        "seconds": 0.18,
+        "call_end": 28
+      },
+      {
+        "name": "quiz.validate",
+        "call_start": 29,
+        "output": {
+          "issues": []
+        },
+        "seconds": 0.0,
+        "call_end": 29
+      }
+    ],
+    "usage": [
+      {
+        "prompt_tokens": 7014,
+        "completion_tokens": 179,
+        "total_tokens": 7193,
+        "cache_read_input_tokens": 0,
+        "reasoning_tokens": 23,
+        "model": "deepseek-v4.1-flash-1214",
+        "provider": "dashscope",
+        "status": "completed",
+        "finish_reason": "tool_calls",
+        "stream_end": "closed_after_finish",
+        "estimated": false,
+        "duration_seconds": 2.401671083876863,
+        "ttft_seconds": 1.4424616668839008,
+        "generation_seconds": 0.9030530829913914,
+        "tokens_per_second": 198.21647627518965,
+        "cache_hit_rate": 0.0
+      },
+      {
+        "prompt_tokens": 1307,
+        "completion_tokens": 800,
+        "total_tokens": 2107,
+        "cache_read_input_tokens": 0,
+        "reasoning_tokens": 740,
+        "model": "deepseek-v4.1-flash-1214",
+        "provider": "dashscope",
+        "status": "completed",
+        "finish_reason": "length",
+        "stream_end": "exhausted",
+        "estimated": false,
+        "duration_seconds": 6.676207416923717,
+        "ttft_seconds": 1.2875001248903573,
+        "generation_seconds": 5.356033584102988,
+        "tokens_per_second": 149.36426133966847,
+        "cache_hit_rate": 0.0
+      },
+      {
+        "prompt_tokens": 1496,
+        "completion_tokens": 800,
+        "total_tokens": 2296,
+        "cache_read_input_tokens": 0,
+        "reasoning_tokens": 309,
+        "model": "deepseek-v4.1-flash-1214",
+        "provider": "dashscope",
+        "status": "completed",
+        "finish_reason": "length",
+        "stream_end": "exhausted",
+        "estimated": false,
+        "duration_seconds": 5.56515358411707,
+        "ttft_seconds": 0.6736461250111461,
+        "generation_seconds": 4.86247616703622,
+        "tokens_per_second": 164.52522799461175,
+        "cache_hit_rate": 0.0
+      },
+      {
+        "prompt_tokens": 7755,
+        "completion_tokens": 190,
+        "total_tokens": 7945,
+        "cache_read_input_tokens": 6976,
+        "reasoning_tokens": 39,
+        "model": "deepseek-v4.1-flash-1214",
+        "provider": "dashscope",
+        "status": "completed",
+        "finish_reason": "tool_calls",
+        "stream_end": "closed_after_finish",
+        "estimated": false,
+        "duration_seconds": 2.003764375112951,
+        "ttft_seconds": 0.9370302089955658,
+        "generation_seconds": 1.010131125105545,
+        "tokens_per_second": 188.09439218116123,
+        "cache_hit_rate": 0.8995486782720825
+      },
+      {
+        "prompt_tokens": 7876,
+        "completion_tokens": 179,
+        "total_tokens": 8055,
+        "cache_read_input_tokens": 7744,
+        "reasoning_tokens": 12,
+        "model": "deepseek-v4.1-flash-1214",
+        "provider": "dashscope",
+        "status": "completed",
+        "finish_reason": "tool_calls",
+        "stream_end": "closed_after_finish",
+        "estimated": false,
+        "duration_seconds": 2.5033504581078887,
+        "ttft_seconds": 1.5788401251193136,
+        "generation_seconds": 0.8684072918258607,
+        "tokens_per_second": 206.1244783235818,
+        "cache_hit_rate": 0.9832402234636871
+      },
+      {
+        "prompt_tokens": 1344,
+        "completion_tokens": 800,
+        "total_tokens": 2144,
+        "cache_read_input_tokens": 0,
+        "reasoning_tokens": 800,
+        "model": "deepseek-v4.1-flash-1214",
+        "provider": "dashscope",
+        "status": "completed",
+        "finish_reason": "length",
+        "stream_end": "exhausted",
+        "estimated": false,
+        "duration_seconds": 7.210470957914367,
+        "ttft_seconds": 1.2101353330072016,
+        "generation_seconds": 5.996036458062008,
+        "tokens_per_second": 133.42147026547096,
+        "cache_hit_rate": 0.0
+      },
+      {
+        "prompt_tokens": 1297,
+        "completion_tokens": 800,
+        "total_tokens": 2097,
+        "cache_read_input_tokens": 0,
+        "reasoning_tokens": 800,
+        "model": "deepseek-v4.1-flash-1214",
+        "provider": "dashscope",
+        "status": "completed",
+        "finish_reason": "length",
+        "stream_end": "exhausted",
+        "estimated": false,
+        "duration_seconds": 6.07333662500605,
+        "ttft_seconds": 0.6018858330789953,
+        "generation_seconds": 5.466072208946571,
+        "tokens_per_second": 146.35737864761526,
+        "cache_hit_rate": 0.0
+      },
+      {
+        "prompt_tokens": 9917,
+        "completion_tokens": 233,
+        "total_tokens": 10150,
+        "cache_read_input_tokens": 7872,
+        "reasoning_tokens": 48,
+        "model": "deepseek-v4.1-flash-1214",
+        "provider": "dashscope",
+        "status": "completed",
+        "finish_reason": "tool_calls",
+        "stream_end": "closed_after_finish",
+        "estimated": false,
+        "duration_seconds": 2.36820475012064,
+        "ttft_seconds": 0.8799542910419405,
+        "generation_seconds": 1.4286287920549512,
+        "tokens_per_second": 163.09345107405466,
+        "cache_hit_rate": 0.7937884440859131
+      },
+      {
+        "prompt_tokens": 10049,
+        "completion_tokens": 125,
+        "total_tokens": 10174,
+        "cache_read_input_tokens": 9856,
+        "reasoning_tokens": 0,
+        "model": "deepseek-v4.1-flash-1214",
+        "provider": "dashscope",
+        "status": "completed",
+        "finish_reason": "tool_calls",
+        "stream_end": "closed_after_finish",
+        "estimated": false,
+        "duration_seconds": 2.215975832892582,
+        "ttft_seconds": 1.4816473328974098,
+        "generation_seconds": 0.6723238751292229,
+        "tokens_per_second": 185.92229820185187,
+        "cache_hit_rate": 0.9807941088665539
+      },
+      {
+        "prompt_tokens": 1102,
+        "completion_tokens": 652,
+        "total_tokens": 1754,
+        "cache_read_input_tokens": 0,
+        "reasoning_tokens": 268,
+        "model": "deepseek-v4.1-flash-1214",
+        "provider": "dashscope",
+        "status": "completed",
+        "finish_reason": "stop",
+        "stream_end": "exhausted",
+        "estimated": false,
+        "duration_seconds": 5.696666958043352,
+        "ttft_seconds": 1.1928766251076013,
+        "generation_seconds": 4.501237999880686,
+        "tokens_per_second": 144.84903931258077,
+        "cache_hit_rate": 0.0
+      },
+      {
+        "prompt_tokens": 10561,
+        "completion_tokens": 259,
+        "total_tokens": 10820,
+        "cache_read_input_tokens": 10048,
+        "reasoning_tokens": 160,
+        "model": "deepseek-v4.1-flash-1214",
+        "provider": "dashscope",
+        "status": "completed",
+        "finish_reason": "tool_calls",
+        "stream_end": "closed_after_finish",
+        "estimated": false,
+        "duration_seconds": 2.7940184171311557,
+        "ttft_seconds": 0.7860570000484586,
+        "generation_seconds": 1.9653022501152009,
+        "tokens_per_second": 131.78634481531688,
+        "cache_hit_rate": 0.9514250544456018
+      },
+      {
+        "prompt_tokens": 10806,
+        "completion_tokens": 110,
+        "total_tokens": 10916,
+        "cache_read_input_tokens": 10560,
+        "reasoning_tokens": 0,
+        "model": "deepseek-v4.1-flash-1214",
+        "provider": "dashscope",
+        "status": "completed",
+        "finish_reason": "tool_calls",
+        "stream_end": "closed_after_finish",
+        "estimated": false,
+        "duration_seconds": 2.147876583971083,
+        "ttft_seconds": 1.5443212918471545,
+        "generation_seconds": 0.5453734169714153,
+        "tokens_per_second": 201.69666613172208,
+        "cache_hit_rate": 0.9772348695169351
+      },
+      {
+        "prompt_tokens": 10893,
+        "completion_tokens": 118,
+        "total_tokens": 11011,
+        "cache_read_input_tokens": 10752,
+        "reasoning_tokens": 20,
+        "model": "deepseek-v4.1-flash-1214",
+        "provider": "dashscope",
+        "status": "completed",
+        "finish_reason": "tool_calls",
+        "stream_end": "closed_after_finish",
+        "estimated": false,
+        "duration_seconds": 2.1157807919662446,
+        "ttft_seconds": 1.4588945000432432,
+        "generation_seconds": 0.603436749894172,
+        "tokens_per_second": 195.54659211706002,
+        "cache_hit_rate": 0.9870559074635087
+      },
+      {
+        "prompt_tokens": 11048,
+        "completion_tokens": 288,
+        "total_tokens": 11336,
+        "cache_read_input_tokens": 10880,
+        "reasoning_tokens": 0,
+        "model": "deepseek-v4.1-flash-1214",
+        "provider": "dashscope",
+        "status": "completed",
+        "finish_reason": "stop",
+        "stream_end": "closed_after_finish",
+        "estimated": false,
+        "duration_seconds": 3.9654495001304895,
+        "ttft_seconds": 1.5499472501687706,
+        "generation_seconds": 2.3811352499760687,
+        "tokens_per_second": 120.95071038190481,
+        "cache_hit_rate": 0.9847936278059377
+      },
+      {
+        "prompt_tokens": 1477,
+        "completion_tokens": 507,
+        "total_tokens": 1984,
+        "cache_read_input_tokens": 0,
+        "reasoning_tokens": 74,
+        "model": "deepseek-v4.1-flash-1214",
+        "provider": "dashscope",
+        "status": "completed",
+        "finish_reason": "stop",
+        "stream_end": "closed_after_finish",
+        "estimated": false,
+        "duration_seconds": 4.550582166062668,
+        "ttft_seconds": 1.20679199998267,
+        "generation_seconds": 3.3102555831428617,
+        "tokens_per_second": 153.1603790903173,
+        "cache_hit_rate": 0.0
+      },
+      {
+        "prompt_tokens": 7925,
+        "completion_tokens": 227,
+        "total_tokens": 8152,
+        "cache_read_input_tokens": 0,
+        "reasoning_tokens": 64,
+        "model": "deepseek-v4.1-flash-1214",
+        "provider": "dashscope",
+        "status": "completed",
+        "finish_reason": "tool_calls",
+        "stream_end": "closed_after_finish",
+        "estimated": false,
+        "duration_seconds": 2.80634304205887,
+        "ttft_seconds": 1.486860750010237,
+        "generation_seconds": 1.2721764591988176,
+        "tokens_per_second": 178.43436604931242,
+        "cache_hit_rate": 0.0
+      },
+      {
+        "prompt_tokens": 8056,
+        "completion_tokens": 123,
+        "total_tokens": 8179,
+        "cache_read_input_tokens": 7872,
+        "reasoning_tokens": 13,
+        "model": "deepseek-v4.1-flash-1214",
+        "provider": "dashscope",
+        "status": "completed",
+        "finish_reason": "tool_calls",
+        "stream_end": "closed_after_finish",
+        "estimated": false,
+        "duration_seconds": 2.0016643749549985,
+        "ttft_seconds": 1.314809458097443,
+        "generation_seconds": 0.6324982498772442,
+        "tokens_per_second": 194.46694125062314,
+        "cache_hit_rate": 0.9771598808341608
+      },
+      {
+        "prompt_tokens": 8980,
+        "completion_tokens": 1459,
+        "total_tokens": 10439,
+        "cache_read_input_tokens": 8000,
+        "reasoning_tokens": 1007,
+        "model": "deepseek-v4.1-flash-1214",
+        "provider": "dashscope",
+        "status": "completed",
+        "finish_reason": "stop",
+        "stream_end": "closed_after_finish",
+        "estimated": false,
+        "duration_seconds": 11.15384745807387,
+        "ttft_seconds": 1.4409947500098497,
+        "generation_seconds": 9.682622208027169,
+        "tokens_per_second": 150.682322273242,
+        "cache_hit_rate": 0.89086859688196
+      },
+      {
+        "prompt_tokens": 7951,
+        "completion_tokens": 134,
+        "total_tokens": 8085,
+        "cache_read_input_tokens": 7744,
+        "reasoning_tokens": 55,
+        "model": "deepseek-v4.1-flash-1214",
+        "provider": "dashscope",
+        "status": "completed",
+        "finish_reason": "tool_calls",
+        "stream_end": "closed_after_finish",
+        "estimated": false,
+        "duration_seconds": 2.362225499935448,
+        "ttft_seconds": 1.4798016250133514,
+        "generation_seconds": 0.8807312080170959,
+        "tokens_per_second": 152.1463061377052,
+        "cache_hit_rate": 0.9739655389259213
+      },
+      {
+        "prompt_tokens": 8073,
+        "completion_tokens": 162,
+        "total_tokens": 8235,
+        "cache_read_input_tokens": 7936,
+        "reasoning_tokens": 0,
+        "model": "deepseek-v4.1-flash-1214",
+        "provider": "dashscope",
+        "status": "completed",
+        "finish_reason": "tool_calls",
+        "stream_end": "closed_after_finish",
+        "estimated": false,
+        "duration_seconds": 2.8732392080128193,
+        "ttft_seconds": 2.0688730829861015,
+        "generation_seconds": 0.7665517500136048,
+        "tokens_per_second": 211.33602525481786,
+        "cache_hit_rate": 0.98302985259507
+      },
+      {
+        "prompt_tokens": 10207,
+        "completion_tokens": 1339,
+        "total_tokens": 11546,
+        "cache_read_input_tokens": 8064,
+        "reasoning_tokens": 701,
+        "model": "deepseek-v4.1-flash-1214",
+        "provider": "dashscope",
+        "status": "completed",
+        "finish_reason": "stop",
+        "stream_end": "closed_after_finish",
+        "estimated": false,
+        "duration_seconds": 10.18332404200919,
+        "ttft_seconds": 1.8961144578643143,
+        "generation_seconds": 8.216853584162891,
+        "tokens_per_second": 162.95775338881293,
+        "cache_hit_rate": 0.7900460468306064
+      },
+      {
+        "prompt_tokens": 636,
+        "completion_tokens": 475,
+        "total_tokens": 1111,
+        "cache_read_input_tokens": 0,
+        "reasoning_tokens": 259,
+        "model": "deepseek-v4.1-flash-1214",
+        "provider": "dashscope",
+        "status": "completed",
+        "finish_reason": "stop",
+        "stream_end": "closed_after_finish",
+        "estimated": false,
+        "duration_seconds": 4.088630750076845,
+        "ttft_seconds": 1.121768041048199,
+        "generation_seconds": 2.9385966670233756,
+        "tokens_per_second": 161.6417813748992,
+        "cache_hit_rate": 0.0
+      },
+      {
+        "prompt_tokens": 7965,
+        "completion_tokens": 186,
+        "total_tokens": 8151,
+        "cache_read_input_tokens": 7808,
+        "reasoning_tokens": 14,
+        "model": "deepseek-v4.1-flash-1214",
+        "provider": "dashscope",
+        "status": "completed",
+        "finish_reason": "tool_calls",
+        "stream_end": "closed_after_finish",
+        "estimated": false,
+        "duration_seconds": 2.6838298328220844,
+        "ttft_seconds": 1.4576495829969645,
+        "generation_seconds": 1.1694512499962002,
+        "tokens_per_second": 159.04895565386275,
+        "cache_hit_rate": 0.9802887633396108
+      },
+      {
+        "prompt_tokens": 10547,
+        "completion_tokens": 1047,
+        "total_tokens": 11594,
+        "cache_read_input_tokens": 7936,
+        "reasoning_tokens": 509,
+        "model": "deepseek-v4.1-flash-1214",
+        "provider": "dashscope",
+        "status": "completed",
+        "finish_reason": "stop",
+        "stream_end": "closed_after_finish",
+        "estimated": false,
+        "duration_seconds": 8.183549582958221,
+        "ttft_seconds": 1.446397874969989,
+        "generation_seconds": 6.639081874862313,
+        "tokens_per_second": 157.7025287132362,
+        "cache_hit_rate": 0.7524414525457476
+      },
+      {
+        "prompt_tokens": 8002,
+        "completion_tokens": 178,
+        "total_tokens": 8180,
+        "cache_read_input_tokens": 7808,
+        "reasoning_tokens": 16,
+        "model": "deepseek-v4.1-flash-1214",
+        "provider": "dashscope",
+        "status": "completed",
+        "finish_reason": "tool_calls",
+        "stream_end": "closed_after_finish",
+        "estimated": false,
+        "duration_seconds": 3.60073904087767,
+        "ttft_seconds": 2.4412471659015864,
+        "generation_seconds": 1.122262499993667,
+        "tokens_per_second": 158.60816876711505,
+        "cache_hit_rate": 0.9757560609847538
+      },
+      {
+        "prompt_tokens": 8085,
+        "completion_tokens": 133,
+        "total_tokens": 8218,
+        "cache_read_input_tokens": 8000,
+        "reasoning_tokens": 31,
+        "model": "deepseek-v4.1-flash-1214",
+        "provider": "dashscope",
+        "status": "completed",
+        "finish_reason": "tool_calls",
+        "stream_end": "closed_after_finish",
+        "estimated": false,
+        "duration_seconds": 4.860417583025992,
+        "ttft_seconds": 3.4348815409466624,
+        "generation_seconds": 1.3740178339648992,
+        "tokens_per_second": 96.79641465512276,
+        "cache_hit_rate": 0.9894867037724181
+      },
+      {
+        "prompt_tokens": 9353,
+        "completion_tokens": 1053,
+        "total_tokens": 10406,
+        "cache_read_input_tokens": 8064,
+        "reasoning_tokens": 489,
+        "model": "deepseek-v4.1-flash-1214",
+        "provider": "dashscope",
+        "status": "completed",
+        "finish_reason": "stop",
+        "stream_end": "closed_after_finish",
+        "estimated": false,
+        "duration_seconds": 9.878055625129491,
+        "ttft_seconds": 2.67212179210037,
+        "generation_seconds": 7.1534245000220835,
+        "tokens_per_second": 147.2022246123866,
+        "cache_hit_rate": 0.8621832567090773
+      },
+      {
+        "prompt_tokens": 8040,
+        "completion_tokens": 124,
+        "total_tokens": 8164,
+        "cache_read_input_tokens": 7808,
+        "reasoning_tokens": 17,
+        "model": "deepseek-v4.1-flash-1214",
+        "provider": "dashscope",
+        "status": "completed",
+        "finish_reason": "tool_calls",
+        "stream_end": "closed_after_finish",
+        "estimated": false,
+        "duration_seconds": 2.0772595000453293,
+        "ttft_seconds": 1.409600374987349,
+        "generation_seconds": 0.622171042021364,
+        "tokens_per_second": 199.30210766019889,
+        "cache_hit_rate": 0.9711442786069652
+      },
+      {
+        "prompt_tokens": 9103,
+        "completion_tokens": 1352,
+        "total_tokens": 10455,
+        "cache_read_input_tokens": 8000,
+        "reasoning_tokens": 751,
+        "model": "deepseek-v4.1-flash-1214",
+        "provider": "dashscope",
+        "status": "completed",
+        "finish_reason": "stop",
+        "stream_end": "closed_after_finish",
+        "estimated": false,
+        "duration_seconds": 9.194743542000651,
+        "ttft_seconds": 1.425918749999255,
+        "generation_seconds": 7.707458792021498,
+        "tokens_per_second": 175.41449607223913,
+        "cache_hit_rate": 0.8788311545644293
+      }
+    ]
+  },
+  {
+    "variant": "targeted",
+    "review": false,
+    "handoff": {},
+    "model": "deepseek-v4.1-flash-1214",
+    "kb": "ml_full_faiss",
+    "prompt": "根据当前知识库的《机器学习》第4章，出5道简单多选题，按以下顺序每个考点恰好出一道，避免重复：决策树基本流程与停止划分条件；信息熵与样本纯度；信息增益与 ID3 划分；增益率与 C4.5 划分；基尼指数与 CART 划分。每题四个独立选项，2或3项正确，附逐项解析。",
+    "seconds": 95.686,
+    "calls": 12,
+    "tokens": 130361,
+    "llm_tokens": 130361,
+    "estimates": 0,
+    "summary": {
+      "success": true,
+      "source": "topic",
+      "requested": 5,
+      "template_count": 5,
+      "completed": 5,
+      "failed": 0,
+      "results": [
+        {
+          "question_id": "q_1",
+          "question": "关于决策树的基本流程以及生成过程中的递归返回（即停止划分）条件，下列说法中正确的有哪些？（请选择所有正确选项）",
+          "question_type": "multi_choice",
+          "options": {
+            "A": "决策树的生成是一个递归过程，遵循“分而治之”策略；根结点包含样本全集，从根结点到每个叶结点的路径对应一个判定测试序列",
+            "B": "若当前结点包含的所有样本属于同一类别，则无需继续划分，直接将该结点标记为叶结点",
+            "C": "若当前属性集为空，或所有样本在所有属性上取值相同而无法划分，则把当前结点标记为叶结点，类别取该结点所含样本最多的类别",
+            "D": "若某次划分后，某个子结点包含的样本集合为空，则应删除这条分支，并换用其他属性重新划分"
+          },
+          "correct_answer": "A,B,C",
+          "explanation": "依据周志华《机器学习》第 4 章 4.1 节“基本流程”的内容，逐项分析如下：\n\n- **A 正确**：决策树包含一个根结点、若干内部结点和若干叶结点；叶结点对应决策结果，其余结点对应属性测试，根结点包含样本全集，各结点按属性测试结果把样本划分到子结点，从根结点到每个叶结点的路径对应一个判定测试序列。其学习的基本流程遵循“分而治之”（divide-and-conquer）策略，整个生成过程是递归的。\n- **B 正确**：对应递归返回的第 (1) 种情形——当前结点所含样本全属于同一类别，纯度已经最高，无需继续划分，直接标记为叶结点并返回。\n- **C 正确**：对应递归返回的第 (2) 种情形——当前属性集为空，或所有样本在所有属性上取值相同，无法再按属性划分；此时把当前结点标记为叶结点，类别设为该结点所含样本最多的类别，即利用该结点的后验分布做决策。\n- **D 错误**：若某个子结点包含的样本集合为空，对应递归返回的第 (3) 种情形。此时并非删除分支或改用其他属性，而是同样把该结点标记为叶结点，类别设为其**父结点**所含样本最多的类别，也就是把父结点的样本分布当作该结点的先验分布。这与情形 C 的处理实质不同，不能混为一谈。"
+        },
+        {
+          "question_id": "q_2",
+          "question": "在决策树的划分选择中，信息熵 $\\mathrm{Ent}(D)=-\\sum_{k=1}^{|\\mathcal{Y}|}p_k\\log_2 p_k$（约定 $p=0$ 时 $p\\log_2 p=0$）常被用来度量样本集合 $D$ 的纯度。关于它，下列说法中正确的有哪些？（请选择所有正确选项）",
+          "question_type": "multi_choice",
+          "options": {
+            "A": "$\\mathrm{Ent}(D)$ 的值越小，说明样本集合 $D$ 的纯度越高。",
+            "B": "$\\mathrm{Ent}(D)$ 的最小值为 $0$，此时 $D$ 中所有样本都属于同一类别。",
+            "C": "若 $D$ 包含 $|\\mathcal{Y}|$ 个类别，则 $\\mathrm{Ent}(D)$ 的最大值为 $\\log_2|\\mathcal{Y}|$，在各类样本比例相等时取到。",
+            "D": "$\\mathrm{Ent}(D)$ 的取值范围总是 $[0,1]$，与类别个数无关。"
+          },
+          "correct_answer": "A,B,C",
+          "explanation": "逐项判断：\n\n- **A 正确**：熵用来度量集合的“混乱程度”，样本类别越混杂熵越大、越纯净熵越小。教材明确指出“$\\mathrm{Ent}(D)$ 的值越小，则 $D$ 的纯度越高”。\n- **B 正确**：若 $D$ 中所有样本同属一类，则某个 $p_k=1$、其余 $p_k=0$，由约定 $p\\log_2 p=0$ 得 $\\mathrm{Ent}(D)=0$，这是熵的最小值，也对应最高纯度。\n- **C 正确**：熵的最大值为 $\\log_2|\\mathcal{Y}|$，在各类样本比例均为 $1/|\\mathcal{Y}|$ 时达到（例如二分类各占一半时 $\\mathrm{Ent}(D)=1$，三分类均匀时约为 $1.585$）。\n- **D 错误**：$[0,1]$ 只是二分类（$|\\mathcal{Y}|=2$）时的取值范围；类别数增多时熵的上界 $\\log_2|\\mathcal{Y}|$ 会随之增大，因此取值范围随类别个数变化。\n\n综上，正确选项为 A、B、C。（依据：机器学习 (周志华) 第 4 章 4.2.1 节 [机器学习]）"
+        },
+        {
+          "question_id": "q_3",
+          "question": "在决策树的划分选择中，用属性 $a$ 对样本集 $D$ 进行划分所获得的**信息增益**定义为\n\n$$\\mathrm{Gain}(D,a)=\\mathrm{Ent}(D)-\\sum_{v=1}^{V}\\frac{|D^{v}|}{|D|}\\mathrm{Ent}(D^{v}),$$\n\n其中离散属性 $a$ 有 $V$ 个可能取值，$D^{v}$ 为 $D$ 中在 $a$ 上取值为 $a^{v}$ 的样本子集。关于信息增益的计算思想及其与 ID3 决策树划分属性选择的关系，下列说法中正确的有哪些？（请选择所有正确选项）",
+          "question_type": "multi_choice",
+          "options": {
+            "A": "信息增益等于划分前的信息熵 $\\mathrm{Ent}(D)$ 减去用属性 $a$ 划分后各分支结点信息熵的加权平均，权重为 $|D^{v}|/|D|$，即样本数越多的分支结点影响越大",
+            "B": "计算信息增益时，各分支结点 $D^{v}$ 的信息熵以算术平均的方式合并，即每个分支结点的权重恒为 $1/V$（$V$ 为属性 $a$ 的取值数目）",
+            "C": "信息增益越大，意味着使用属性 $a$ 划分所获得的“纯度提升”越大，因此 ID3 在该结点选择使 $\\mathrm{Gain}(D,a)$ 最大的属性作为划分属性",
+            "D": "对给定的结点样本集 $D$，任意属性的信息增益都不会取负值；若划分后每个分支结点都只含同一类样本，则 $\\mathrm{Gain}(D,a)=\\mathrm{Ent}(D)$"
+          },
+          "correct_answer": "A,C,D",
+          "explanation": "**选项 A 正确。** 式 (4.2) 中每一项 $\\mathrm{Ent}(D^{v})$ 都乘上了 $|D^{v}|/|D|$ 这个权重，含义正是“分支结点包含的样本越多，它对划分后总体纯度的影响越大”，所以划分后的部分是加权平均而非简单平均 [机器学习]。\n\n**选项 B 错误。** 权重是各分支结点的样本占比 $|D^{v}|/|D|$，它随分支大小而变，只在各分支样本数恰好相同（各占 $1/V$）时才等于 $1/V$；一般情形用算术平均会低估大分支、高估小分支的作用，与该公式不符。\n\n**选项 C 正确。** 信息增益度量的是“用属性 $a$ 划分前后纯度的提升量”，增益越大表示纯度提升越大，故决策树在结点上按 $a_{*}=\\arg\\max_{a\\in A}\\mathrm{Gain}(D,a)$ 选择划分属性；ID3 决策树学习算法正是以信息增益为准则来选择划分属性 [机器学习]。\n\n**选项 D 正确。** 划分后条件熵 $\\sum_v \\frac{|D^v|}{|D|}\\mathrm{Ent}(D^v)\\le \\mathrm{Ent}(D)$，因此 $\\mathrm{Gain}(D,a)\\ge 0$ 不可能为负；而当每个分支结点都是“纯”的（$\\mathrm{Ent}(D^v)=0$）时，第二项为 0，于是 $\\mathrm{Gain}(D,a)=\\mathrm{Ent}(D)$，即划分把 $D$ 原有的全部不确定性都消除了。"
+        },
+        {
+          "question_id": "q_4",
+          "question": "为减小信息增益准则带来的偏好，C4.5 决策树改用**增益率**选择划分属性。关于增益率及其在 C4.5 中的使用方式，下列说法中正确的有哪些？（请选择所有正确选项）",
+          "question_type": "multi_choice",
+          "options": {
+            "A": "属性 $a$ 的“固有值”定义为 $\\mathrm{IV}(a)=-\\sum_{v=1}^{V}\\frac{|D^{v}|}{|D|}\\log_2\\frac{|D^{v}|}{|D|}$，而增益率定义为 $\\mathrm{Gain\\_ratio}(D,a)=\\mathrm{Gain}(D,a)/\\mathrm{IV}(a)$。",
+            "B": "属性 $a$ 的可能取值数目 $V$ 越大，$\\mathrm{IV}(a)$ 通常越大，因此增益率准则对可取值数目较少的属性有所偏好。",
+            "C": "C4.5 使用启发式：先从候选划分属性中找出信息增益高于平均水平的属性，再从中选择增益率最高的那个。",
+            "D": "增益率准则对可取值数目较多的属性有所偏好，所以 C4.5 必须先用启发式筛掉取值过多的属性，才能计算增益率。"
+          },
+          "correct_answer": "A,B,C",
+          "explanation": "逐项分析：\n\n- **A 正确**：增益率的定义正是 $\\mathrm{Gain\\_ratio}(D,a)=\\mathrm{Gain}(D,a)/\\mathrm{IV}(a)$，其中 $\\mathrm{IV}(a)=-\\sum_{v=1}^{V}\\frac{|D^{v}|}{|D|}\\log_2\\frac{|D^{v}|}{|D|}$ 称为属性 $a$ 的固有值（intrinsic value），它与信息熵形式相近，度量的是按属性 $a$ 划分后各分支的相对大小分布。\n- **B 正确**：属性 $a$ 的可能取值数目 $V$ 越大，划分出的分支越多，各分支越均匀，$\\mathrm{IV}(a)$ 通常越大（例如西瓜数据集 2.0 上 $V=2$ 时 $\\mathrm{IV}=0.874$，$V=3$ 时为 $1.580$，$V=17$ 时高达 $4.088$）。除以较大的 $\\mathrm{IV}(a)$ 会削弱增益，所以增益率准则对可取值数目较少的属性有所偏好。\n- **C 正确**：正因为增益率自身也有偏好，C4.5 并不直接取增益率最大者，而是采用启发式：先找出信息增益高于平均水平的候选属性，再在其中选增益率最高的。\n- **D 错误**：偏好方向说反了。偏好取值**较多**属性的是信息增益准则；增益率恰恰是为此引入的，且它对取值**较少**的属性有所偏好。这也正是 C 中启发式存在的原因，而不是“先筛掉取值过多的属性再算增益率”。"
+        },
+        {
+          "question_id": "q_5",
+          "question": "在决策树的划分选择中，CART 决策树使用**基尼指数**来选择划分属性：数据集 $D$ 的纯度用基尼值 $\\mathrm{Gini}(D)=1-\\sum_{k=1}^{|\\mathcal{Y}|}p_k^{2}$ 度量，属性 $a$ 的基尼指数定义为 $\\mathrm{Gini\\_index}(D,a)=\\sum_{v=1}^{V}\\frac{|D^{v}|}{|D|}\\mathrm{Gini}(D^{v})$（$p_k$ 为 $D$ 中第 $k$ 类样本所占比例，$D^{v}$ 为 $D$ 中在 $a$ 上取值为 $a^{v}$ 的样本子集）。关于基尼值、基尼指数及 CART 的划分属性选择方法，下列说法中正确的有哪些？（请选择所有正确选项）",
+          "question_type": "multi_choice",
+          "options": {
+            "A": "$\\mathrm{Gini}(D)=1-\\sum_{k}p_k^{2}$，在二分类问题中等于 $2p_1p_2$，当两类样本各占一半时取到最大值 $0.5$。",
+            "B": "$\\mathrm{Gini}(D)$ 可理解为从 $D$ 中随机抽取两个样本、其类别标记不一致的概率，因此 $\\mathrm{Gini}(D)$ 越小表示 $D$ 的纯度越高。",
+            "C": "属性 $a$ 的基尼指数是各分支结点基尼值按样本数占比 $\\frac{|D^{v}|}{|D|}$ 加权求和，CART 在候选属性中选择使划分后基尼指数最小的属性。",
+            "D": "与信息增益类似，属性 $a$ 的基尼指数越大，说明用它划分后分支结点的纯度提升越大，因此 CART 选择基尼指数最大的属性作为最优划分属性。"
+          },
+          "correct_answer": "A,B,C",
+          "explanation": "**选项 A 正确。** 由 $\\mathrm{Gini}(D)=1-\\sum_k p_k^2$，二分类时 $p_1+p_2=1$，故 $\\mathrm{Gini}(D)=1-p_1^2-p_2^2=2p_1p_2$；当 $p_1=p_2=0.5$ 时取最大值 $0.5$，而当 $D$ 中样本全属同一类（$p_k=1$）时取最小值 $0$。一般地，$\\mathrm{Gini}(D)$ 的最大值为 $1-1/|\\mathcal{Y}|$。\n\n**选项 B 正确。** $\\sum_k\\sum_{k'\\neq k}p_kp_{k'}$ 正是“随机抽两个样本、类别标记不一致”的概率，也等于 $1-\\sum_k p_k^2$。抽取结果不一致的概率越低，说明集合越“纯”，即 $\\mathrm{Gini}(D)$ 越小纯度越高——这与信息熵越小纯度越高是一致的，只是基尼值不需要计算对数，因此计算更方便。\n\n**选项 C 正确。** 不同分支所含样本数不同，故按 $\\frac{|D^{v}|}{|D|}$ 加权，得到 $\\mathrm{Gini\\_index}(D,a)=\\sum_{v=1}^{V}\\frac{|D^{v}|}{|D|}\\mathrm{Gini}(D^{v})$。划分后分支结点越纯，该加权和越小，所以 CART 采用 $a_*=\\arg\\min_{a\\in A}\\ \\mathrm{Gini\\_index}(D,a)$，即选使划分后基尼指数**最小**的属性。\n\n**选项 D 错误。** 它把“信息增益越大越好”的说法错误地套用到了基尼指数上。基尼指数刻画的是划分后子集的加权纯度（不纯度），其值越小才表示纯度越高，因此 CART 取**最小值**对应的属性，而不是最大值。"
+        }
+      ]
+    },
+    "spans": [
+      {
+        "name": "quiz.explore",
+        "call_start": 0,
+        "seconds": 1.281,
+        "call_end": 0
+      },
+      {
+        "name": "quiz.explore.topic_retrieval",
+        "call_start": 0,
+        "output": {
+          "evidence_chars": 997,
+          "source_count": 5
+        },
+        "seconds": 0.265,
+        "call_end": 0
+      },
+      {
+        "name": "agent.tool",
+        "call_start": 0,
+        "seconds": 0.264,
+        "call_end": 0
+      },
+      {
+        "name": "rag.search",
+        "call_start": 0,
+        "seconds": 0.264,
+        "call_end": 0
+      },
+      {
+        "name": "embedding.batch",
+        "call_start": 0,
+        "usage_details": {
+          "input": 22
+        },
+        "seconds": 0.229,
+        "call_end": 0
+      },
+      {
+        "name": "quiz.explore.topic_retrieval",
+        "call_start": 0,
+        "output": {
+          "evidence_chars": 550,
+          "source_count": 5
+        },
+        "seconds": 0.271,
+        "call_end": 0
+      },
+      {
+        "name": "agent.tool",
+        "call_start": 0,
+        "seconds": 0.271,
+        "call_end": 0
+      },
+      {
+        "name": "rag.search",
+        "call_start": 0,
+        "seconds": 0.271,
+        "call_end": 0
+      },
+      {
+        "name": "embedding.batch",
+        "call_start": 0,
+        "usage_details": {
+          "input": 19
+        },
+        "seconds": 0.244,
+        "call_end": 0
+      },
+      {
+        "name": "quiz.explore.topic_retrieval",
+        "call_start": 0,
+        "output": {
+          "evidence_chars": 998,
+          "source_count": 5
+        },
+        "seconds": 0.251,
+        "call_end": 0
+      },
+      {
+        "name": "agent.tool",
+        "call_start": 0,
+        "seconds": 0.25,
+        "call_end": 0
+      },
+      {
+        "name": "rag.search",
+        "call_start": 0,
+        "seconds": 0.25,
+        "call_end": 0
+      },
+      {
+        "name": "embedding.batch",
+        "call_start": 0,
+        "usage_details": {
+          "input": 22
+        },
+        "seconds": 0.222,
+        "call_end": 0
+      },
+      {
+        "name": "quiz.explore.topic_retrieval",
+        "call_start": 0,
+        "output": {
+          "evidence_chars": 1051,
+          "source_count": 5
+        },
+        "seconds": 0.248,
+        "call_end": 0
+      },
+      {
+        "name": "agent.tool",
+        "call_start": 0,
+        "seconds": 0.247,
+        "call_end": 0
+      },
+      {
+        "name": "rag.search",
+        "call_start": 0,
+        "seconds": 0.247,
+        "call_end": 0
+      },
+      {
+        "name": "embedding.batch",
+        "call_start": 0,
+        "usage_details": {
+          "input": 25
+        },
+        "seconds": 0.219,
+        "call_end": 0
+      },
+      {
+        "name": "quiz.explore.topic_retrieval",
+        "call_start": 0,
+        "output": {
+          "evidence_chars": 825,
+          "source_count": 5
+        },
+        "seconds": 0.246,
+        "call_end": 0
+      },
+      {
+        "name": "agent.tool",
+        "call_start": 0,
+        "seconds": 0.245,
+        "call_end": 0
+      },
+      {
+        "name": "rag.search",
+        "call_start": 0,
+        "seconds": 0.245,
+        "call_end": 0
+      },
+      {
+        "name": "embedding.batch",
+        "call_start": 0,
+        "usage_details": {
+          "input": 22
+        },
+        "seconds": 0.218,
+        "call_end": 0
+      },
+      {
+        "name": "quiz.plan",
+        "call_start": 0,
+        "seconds": 4.045,
+        "call_end": 1
+      },
+      {
+        "name": "quiz.question",
+        "call_start": 1,
+        "metadata": {
+          "question_id": "q_1",
+          "validation_passed": true
+        },
+        "seconds": 17.579,
+        "call_end": 3
+      },
+      {
+        "name": "quiz.generate",
+        "call_start": 1,
+        "seconds": 17.575,
+        "call_end": 3
+      },
+      {
+        "name": "agent.tool",
+        "call_start": 2,
+        "seconds": 0.269,
+        "call_end": 2
+      },
+      {
+        "name": "rag.search",
+        "call_start": 2,
+        "seconds": 0.268,
+        "call_end": 2
+      },
+      {
+        "name": "agent.tool",
+        "call_start": 2,
+        "seconds": 0.487,
+        "call_end": 2
+      },
+      {
+        "name": "rag.search",
+        "call_start": 2,
+        "seconds": 0.487,
+        "call_end": 2
+      },
+      {
+        "name": "embedding.batch",
+        "call_start": 2,
+        "usage_details": {
+          "input": 29
+        },
+        "seconds": 0.19,
+        "call_end": 2
+      },
+      {
+        "name": "embedding.batch",
+        "call_start": 2,
+        "usage_details": {
+          "input": 26
+        },
+        "seconds": 0.456,
+        "call_end": 2
+      },
+      {
+        "name": "quiz.validate",
+        "call_start": 3,
+        "output": {
+          "issues": []
+        },
+        "seconds": 0.0,
+        "call_end": 3
+      },
+      {
+        "name": "quiz.question",
+        "call_start": 3,
+        "metadata": {
+          "question_id": "q_2",
+          "validation_passed": true
+        },
+        "seconds": 14.278,
+        "call_end": 5
+      },
+      {
+        "name": "quiz.generate",
+        "call_start": 3,
+        "seconds": 14.274,
+        "call_end": 5
+      },
+      {
+        "name": "agent.tool",
+        "call_start": 4,
+        "seconds": 0.566,
+        "call_end": 4
+      },
+      {
+        "name": "rag.search",
+        "call_start": 4,
+        "seconds": 0.565,
+        "call_end": 4
+      },
+      {
+        "name": "agent.tool",
+        "call_start": 4,
+        "seconds": 0.261,
+        "call_end": 4
+      },
+      {
+        "name": "rag.search",
+        "call_start": 4,
+        "seconds": 0.261,
+        "call_end": 4
+      },
+      {
+        "name": "embedding.batch",
+        "call_start": 4,
+        "usage_details": {
+          "input": 24
+        },
+        "seconds": 0.49,
+        "call_end": 4
+      },
+      {
+        "name": "embedding.batch",
+        "call_start": 4,
+        "usage_details": {
+          "input": 32
+        },
+        "seconds": 0.233,
+        "call_end": 4
+      },
+      {
+        "name": "quiz.validate",
+        "call_start": 5,
+        "output": {
+          "issues": []
+        },
+        "seconds": 0.0,
+        "call_end": 5
+      },
+      {
+        "name": "quiz.question",
+        "call_start": 5,
+        "metadata": {
+          "question_id": "q_3",
+          "validation_passed": true
+        },
+        "seconds": 23.479,
+        "call_end": 7
+      },
+      {
+        "name": "quiz.generate",
+        "call_start": 5,
+        "seconds": 23.474,
+        "call_end": 7
+      },
+      {
+        "name": "agent.tool",
+        "call_start": 6,
+        "seconds": 0.394,
+        "call_end": 6
+      },
+      {
+        "name": "rag.search",
+        "call_start": 6,
+        "seconds": 0.393,
+        "call_end": 6
+      },
+      {
+        "name": "agent.tool",
+        "call_start": 6,
+        "seconds": 0.494,
+        "call_end": 6
+      },
+      {
+        "name": "rag.search",
+        "call_start": 6,
+        "seconds": 0.493,
+        "call_end": 6
+      },
+      {
+        "name": "embedding.batch",
+        "call_start": 6,
+        "usage_details": {
+          "input": 28
+        },
+        "seconds": 0.23,
+        "call_end": 6
+      },
+      {
+        "name": "embedding.batch",
+        "call_start": 6,
+        "usage_details": {
+          "input": 34
+        },
+        "seconds": 0.464,
+        "call_end": 6
+      },
+      {
+        "name": "quiz.validate",
+        "call_start": 7,
+        "output": {
+          "issues": []
+        },
+        "seconds": 0.0,
+        "call_end": 7
+      },
+      {
+        "name": "quiz.question",
+        "call_start": 7,
+        "metadata": {
+          "question_id": "q_4",
+          "validation_passed": true
+        },
+        "seconds": 19.273,
+        "call_end": 10
+      },
+      {
+        "name": "quiz.generate",
+        "call_start": 7,
+        "seconds": 19.262,
+        "call_end": 10
+      },
+      {
+        "name": "agent.tool",
+        "call_start": 9,
+        "seconds": 0.422,
+        "call_end": 9
+      },
+      {
+        "name": "rag.search",
+        "call_start": 9,
+        "seconds": 0.421,
+        "call_end": 9
+      },
+      {
+        "name": "embedding.batch",
+        "call_start": 9,
+        "usage_details": {
+          "input": 33
+        },
+        "seconds": 0.315,
+        "call_end": 9
+      },
+      {
+        "name": "quiz.validate",
+        "call_start": 10,
+        "output": {
+          "issues": []
+        },
+        "seconds": 0.001,
+        "call_end": 10
+      },
+      {
+        "name": "quiz.question",
+        "call_start": 10,
+        "metadata": {
+          "question_id": "q_5",
+          "validation_passed": true
+        },
+        "seconds": 15.689,
+        "call_end": 12
+      },
+      {
+        "name": "quiz.generate",
+        "call_start": 10,
+        "seconds": 15.676,
+        "call_end": 12
+      },
+      {
+        "name": "agent.tool",
+        "call_start": 11,
+        "seconds": 0.385,
+        "call_end": 11
+      },
+      {
+        "name": "rag.search",
+        "call_start": 11,
+        "seconds": 0.385,
+        "call_end": 11
+      },
+      {
+        "name": "embedding.batch",
+        "call_start": 11,
+        "usage_details": {
+          "input": 25
+        },
+        "seconds": 0.284,
+        "call_end": 11
+      },
+      {
+        "name": "quiz.validate",
+        "call_start": 12,
+        "output": {
+          "issues": []
+        },
+        "seconds": 0.0,
+        "call_end": 12
+      }
+    ],
+    "usage": [
+      {
+        "prompt_tokens": 3254,
+        "completion_tokens": 369,
+        "total_tokens": 3623,
+        "cache_read_input_tokens": 0,
+        "reasoning_tokens": 99,
+        "model": "deepseek-v4.1-flash-1214",
+        "provider": "dashscope",
+        "status": "completed",
+        "finish_reason": "stop",
+        "stream_end": "closed_after_finish",
+        "estimated": false,
+        "duration_seconds": 4.04270883416757,
+        "ttft_seconds": 1.5620805001817644,
+        "generation_seconds": 2.475469874916598,
+        "tokens_per_second": 149.06260978531685,
+        "cache_hit_rate": 0.0
+      },
+      {
+        "prompt_tokens": 9558,
+        "completion_tokens": 232,
+        "total_tokens": 9790,
+        "cache_read_input_tokens": 6656,
+        "reasoning_tokens": 63,
+        "model": "deepseek-v4.1-flash-1214",
+        "provider": "dashscope",
+        "status": "completed",
+        "finish_reason": "tool_calls",
+        "stream_end": "closed_after_finish",
+        "estimated": false,
+        "duration_seconds": 3.499143874971196,
+        "ttft_seconds": 2.2711131249088794,
+        "generation_seconds": 1.1847782081458718,
+        "tokens_per_second": 195.81724107085856,
+        "cache_hit_rate": 0.6963799958150241
+      },
+      {
+        "prompt_tokens": 11312,
+        "completion_tokens": 1916,
+        "total_tokens": 13228,
+        "cache_read_input_tokens": 9536,
+        "reasoning_tokens": 1372,
+        "model": "deepseek-v4.1-flash-1214",
+        "provider": "dashscope",
+        "status": "completed",
+        "finish_reason": "stop",
+        "stream_end": "closed_after_finish",
+        "estimated": false,
+        "duration_seconds": 13.533822959056124,
+        "ttft_seconds": 1.4575169999152422,
+        "generation_seconds": 11.995559625094756,
+        "tokens_per_second": 159.7257701918067,
+        "cache_hit_rate": 0.842998585572843
+      },
+      {
+        "prompt_tokens": 9586,
+        "completion_tokens": 222,
+        "total_tokens": 9808,
+        "cache_read_input_tokens": 9408,
+        "reasoning_tokens": 54,
+        "model": "deepseek-v4.1-flash-1214",
+        "provider": "dashscope",
+        "status": "completed",
+        "finish_reason": "tool_calls",
+        "stream_end": "closed_after_finish",
+        "estimated": false,
+        "duration_seconds": 2.819854584056884,
+        "ttft_seconds": 1.4170420840382576,
+        "generation_seconds": 1.4024990410543978,
+        "tokens_per_second": 158.28887828194203,
+        "cache_hit_rate": 0.981431253911955
+      },
+      {
+        "prompt_tokens": 11790,
+        "completion_tokens": 1555,
+        "total_tokens": 13345,
+        "cache_read_input_tokens": 9536,
+        "reasoning_tokens": 933,
+        "model": "deepseek-v4.1-flash-1214",
+        "provider": "dashscope",
+        "status": "completed",
+        "finish_reason": "stop",
+        "stream_end": "closed_after_finish",
+        "estimated": false,
+        "duration_seconds": 10.886042084079236,
+        "ttft_seconds": 1.5491023340728134,
+        "generation_seconds": 9.295350583037362,
+        "tokens_per_second": 167.28793455489938,
+        "cache_hit_rate": 0.8088210347752333
+      },
+      {
+        "prompt_tokens": 9672,
+        "completion_tokens": 201,
+        "total_tokens": 9873,
+        "cache_read_input_tokens": 9472,
+        "reasoning_tokens": 26,
+        "model": "deepseek-v4.1-flash-1214",
+        "provider": "dashscope",
+        "status": "completed",
+        "finish_reason": "tool_calls",
+        "stream_end": "closed_after_finish",
+        "estimated": false,
+        "duration_seconds": 2.5983822920825332,
+        "ttft_seconds": 1.5443293750286102,
+        "generation_seconds": 0.9887822919990867,
+        "tokens_per_second": 203.28033949073355,
+        "cache_hit_rate": 0.9793217535153019
+      },
+      {
+        "prompt_tokens": 11707,
+        "completion_tokens": 2767,
+        "total_tokens": 14474,
+        "cache_read_input_tokens": 9664,
+        "reasoning_tokens": 1900,
+        "model": "deepseek-v4.1-flash-1214",
+        "provider": "dashscope",
+        "status": "completed",
+        "finish_reason": "stop",
+        "stream_end": "closed_after_finish",
+        "estimated": false,
+        "duration_seconds": 20.205566624877974,
+        "ttft_seconds": 1.5094362499658018,
+        "generation_seconds": 18.63846829207614,
+        "tokens_per_second": 148.45640514228026,
+        "cache_hit_rate": 0.8254890236610575
+      },
+      {
+        "prompt_tokens": 9822,
+        "completion_tokens": 377,
+        "total_tokens": 10199,
+        "cache_read_input_tokens": 9536,
+        "reasoning_tokens": 232,
+        "model": "deepseek-v4.1-flash-1214",
+        "provider": "dashscope",
+        "status": "completed",
+        "finish_reason": "tool_calls",
+        "stream_end": "closed_after_finish",
+        "estimated": false,
+        "duration_seconds": 4.677559291943908,
+        "ttft_seconds": 2.412291167071089,
+        "generation_seconds": 2.208665915997699,
+        "tokens_per_second": 170.69127443373503,
+        "cache_hit_rate": 0.9708816941559764
+      },
+      {
+        "prompt_tokens": 10121,
+        "completion_tokens": 142,
+        "total_tokens": 10263,
+        "cache_read_input_tokens": 9792,
+        "reasoning_tokens": 35,
+        "model": "deepseek-v4.1-flash-1214",
+        "provider": "dashscope",
+        "status": "completed",
+        "finish_reason": "tool_calls",
+        "stream_end": "closed_after_finish",
+        "estimated": false,
+        "duration_seconds": 2.1808884581550956,
+        "ttft_seconds": 1.3689710411708802,
+        "generation_seconds": 0.7621995839290321,
+        "tokens_per_second": 186.30290936136424,
+        "cache_hit_rate": 0.9674933306985476
+      },
+      {
+        "prompt_tokens": 11217,
+        "completion_tokens": 1692,
+        "total_tokens": 12909,
+        "cache_read_input_tokens": 10112,
+        "reasoning_tokens": 962,
+        "model": "deepseek-v4.1-flash-1214",
+        "provider": "dashscope",
+        "status": "completed",
+        "finish_reason": "stop",
+        "stream_end": "closed_after_finish",
+        "estimated": false,
+        "duration_seconds": 11.971671249950305,
+        "ttft_seconds": 1.599267957964912,
+        "generation_seconds": 10.308305833023041,
+        "tokens_per_second": 164.13948396637738,
+        "cache_hit_rate": 0.9014888116252118
+      },
+      {
+        "prompt_tokens": 9876,
+        "completion_tokens": 118,
+        "total_tokens": 9994,
+        "cache_read_input_tokens": 9664,
+        "reasoning_tokens": 18,
+        "model": "deepseek-v4.1-flash-1214",
+        "provider": "dashscope",
+        "status": "completed",
+        "finish_reason": "tool_calls",
+        "stream_end": "closed_after_finish",
+        "estimated": false,
+        "duration_seconds": 2.0584549168124795,
+        "ttft_seconds": 1.416060624876991,
+        "generation_seconds": 0.5845732090529054,
+        "tokens_per_second": 201.85666768953945,
+        "cache_hit_rate": 0.9785338193600648
+      },
+      {
+        "prompt_tokens": 10934,
+        "completion_tokens": 1921,
+        "total_tokens": 12855,
+        "cache_read_input_tokens": 9856,
+        "reasoning_tokens": 1012,
+        "model": "deepseek-v4.1-flash-1214",
+        "provider": "dashscope",
+        "status": "completed",
+        "finish_reason": "stop",
+        "stream_end": "closed_after_finish",
+        "estimated": false,
+        "duration_seconds": 13.226782167097554,
+        "ttft_seconds": 1.3481797089334577,
+        "generation_seconds": 11.82157583301887,
+        "tokens_per_second": 162.49948628967473,
+        "cache_hit_rate": 0.9014084507042254
+      }
+    ]
+  }
+]

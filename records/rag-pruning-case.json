@@ -1,0 +1,174 @@
+{
+  "question": "预剪枝和后剪枝有什么区别？请比较验证集的使用和时间开销。",
+  "knowledge_base": "ml_full_faiss",
+  "textbook": "周志华《机器学习》",
+  "page_numbering": "PDF physical page, one-based",
+  "initial_top5": [
+    {
+      "chunk_id": "d013f135-d877-458d-82c1-556865b0dbf9",
+      "pdf_page": 95
+    },
+    {
+      "chunk_id": "977475d1-ec96-47b0-839d-ecb38b1dbf85",
+      "pdf_page": 98
+    },
+    {
+      "chunk_id": "70a32692-4c75-4f43-9a77-1f7b4e2afd89",
+      "pdf_page": 99
+    },
+    {
+      "chunk_id": "3840a4e9-e848-46a7-897b-ffef4024ce7f",
+      "pdf_page": 98
+    },
+    {
+      "chunk_id": "0040be92-ffbd-4633-8808-7471dccb7f5c",
+      "pdf_page": 98
+    }
+  ],
+  "route": "compare",
+  "stop": "new_evidence",
+  "tasks": [
+    {
+      "id": 0,
+      "query": "预剪枝和后剪枝有什么区别？请比较验证集的使用和时间开销。",
+      "depends_on": [],
+      "failed": false,
+      "duration_ms": 6462.004,
+      "candidates": [
+        {
+          "rank": 1,
+          "chunk_id": "d013f135-d877-458d-82c1-556865b0dbf9",
+          "score": 0.0167
+        },
+        {
+          "rank": 2,
+          "chunk_id": "977475d1-ec96-47b0-839d-ecb38b1dbf85",
+          "score": 0.0164
+        },
+        {
+          "rank": 3,
+          "chunk_id": "70a32692-4c75-4f43-9a77-1f7b4e2afd89",
+          "score": 0.0161
+        },
+        {
+          "rank": 4,
+          "chunk_id": "3840a4e9-e848-46a7-897b-ffef4024ce7f",
+          "score": 0.0159
+        },
+        {
+          "rank": 5,
+          "chunk_id": "0040be92-ffbd-4633-8808-7471dccb7f5c",
+          "score": 0.0156
+        }
+      ],
+      "added_to_top_k": 4,
+      "new_chunks": 5,
+      "repeated_chunks": 0
+    },
+    {
+      "id": 1,
+      "query": "预剪枝",
+      "depends_on": [
+        0
+      ],
+      "parent_rank": null,
+      "failed": false,
+      "selected_chunk": "e05265ea-2d7e-4f34-ab4c-74fbeb6668ff",
+      "duration_ms": 174.784,
+      "candidates": [
+        {
+          "rank": 1,
+          "chunk_id": "e05265ea-2d7e-4f34-ab4c-74fbeb6668ff",
+          "score": 0.0311
+        },
+        {
+          "rank": 2,
+          "chunk_id": "b05f63cc-aeab-424e-ba31-f80d07c4f284",
+          "score": 0.0311
+        },
+        {
+          "rank": 3,
+          "chunk_id": "d013f135-d877-458d-82c1-556865b0dbf9",
+          "score": 0.0167
+        },
+        {
+          "rank": 4,
+          "chunk_id": "742b37a7-5ef1-4937-bf8f-651012e73821",
+          "score": 0.0167
+        },
+        {
+          "rank": 5,
+          "chunk_id": "caf9303c-36d6-4efd-9e2d-06812afd458c",
+          "score": 0.0164
+        }
+      ],
+      "added_to_top_k": 1,
+      "new_chunks": 4,
+      "repeated_chunks": 1
+    },
+    {
+      "id": 2,
+      "query": "后剪枝",
+      "depends_on": [
+        0
+      ],
+      "parent_rank": null,
+      "failed": false,
+      "duration_ms": 95.098,
+      "candidates": [
+        {
+          "rank": 1,
+          "chunk_id": "977475d1-ec96-47b0-839d-ecb38b1dbf85",
+          "score": 0.0315
+        },
+        {
+          "rank": 2,
+          "chunk_id": "d013f135-d877-458d-82c1-556865b0dbf9",
+          "score": 0.0167
+        },
+        {
+          "rank": 3,
+          "chunk_id": "742b37a7-5ef1-4937-bf8f-651012e73821",
+          "score": 0.0167
+        },
+        {
+          "rank": 4,
+          "chunk_id": "3840a4e9-e848-46a7-897b-ffef4024ce7f",
+          "score": 0.0164
+        },
+        {
+          "rank": 5,
+          "chunk_id": "0040be92-ffbd-4633-8808-7471dccb7f5c",
+          "score": 0.0161
+        }
+      ],
+      "added_to_top_k": 0,
+      "new_chunks": 0,
+      "repeated_chunks": 5
+    }
+  ],
+  "final_top5": [
+    {
+      "chunk_id": "d013f135-d877-458d-82c1-556865b0dbf9",
+      "pdf_page": 95
+    },
+    {
+      "chunk_id": "977475d1-ec96-47b0-839d-ecb38b1dbf85",
+      "pdf_page": 98
+    },
+    {
+      "chunk_id": "70a32692-4c75-4f43-9a77-1f7b4e2afd89",
+      "pdf_page": 99
+    },
+    {
+      "chunk_id": "e05265ea-2d7e-4f34-ab4c-74fbeb6668ff",
+      "pdf_page": 96
+    },
+    {
+      "chunk_id": "3840a4e9-e848-46a7-897b-ffef4024ce7f",
+      "pdf_page": 98
+    }
+  ],
+  "model": "deepseek-v4.1-flash-1214",
+  "answer": "1. **定义区别**：预剪枝是在决策树生成过程中，对每个结点在划分前先估计；若划分不能提升泛化性能，就停止划分并把当前结点标为叶结点。后剪枝是先从训练集生成完整决策树，再自底向上考察非叶结点；若把子树替换为叶结点能提升泛化性能，就替换。（PDF第95页）\n2. **预剪枝根节点例子**：教材基于信息增益选取“脐部”对训练集划分并产生3个分支，然后讨论“是否应该进行这个划分”；预剪枝要估计划分前后的泛化性能，划分前所有样例集中在根结点。所给片段在“若不进行划分，则根……”处截断，未显示根节点具体叶标记或验证集精度。（PDF第96页）\n3. **验证集使用方式**：预剪枝在生成过程中、每次划分前用验证集估计泛化性能，不能提升则停止并标叶。（PDF第95页）根节点例子也体现为对划分前后泛化性能进行估计。（PDF第96页）后剪枝在完整树生成后自底向上考察非叶结点，用验证集判断“子树替换为叶结点”是否提升；例：结点②替换后验证集精度提高至71.4%，决定剪枝；结点③和①替换后分别为71.4%与42.9%，均未提高，故保留。（PDF第95、98页）最终后剪枝树验证集精度为71.4%。（PDF第99页）\n4. **时间开销**：预剪枝使很多分支不展开，显著减少训练时间开销和测试时间开销。（PDF第98页）后剪枝是在生成完全决策树后，自底向上逐一考察所有非叶结点；所给证据原文到“因此其训练时间开销”处截断，未给出完整比较结论，只能确定其需完整生成树并逐一考察。（PDF第99页）\n5. **分支与风险**：预剪枝基于“贪心”本质，可能禁止后续有利划分，带来欠拟合风险。（PDF第98页）后剪枝通常比预剪枝保留更多分支，欠拟合风险很小，泛化性能往往优于预剪枝。（PDF第99页）"
+}

@@ -10,3 +10,10 @@
 | quiz | [审题与返工路由](quiz/review_graph.py#L34) | `deeptutor/agents/question/review_graph.py` |
 
 原项目及修改版源码按 [Apache License 2.0](LICENSE) 提供。
+
+## 实验记录
+
+- [知识库补查](records/rag-pruning-case.json) · 首轮候选、补查轨迹、最终页码与回答
+- [批量出题对照](records/quiz-batch-ab.json) · 单次配对实验，保留题目、分阶段耗时与逐次 Token 计数，省略内部调用 ID、来源标签和部分中间字段
+- [审题纠错](records/quiz-review-choice.json) · 人为标错答案后的初审、修正与复审
+- [MySQL 重启续跑](records/mysql-quiz-restart-calls.jsonl) · 两个进程的逐题调用顺序

@@ -1,0 +1,8 @@
+{"pid": 49084, "event": "explore"}
+{"pid": 49084, "event": "plan"}
+{"pid": 49084, "event": "generate", "question_id": "q_1", "preceding": []}
+{"pid": 49084, "event": "generate", "question_id": "q_2", "preceding": ["q_1"]}
+{"pid": 49084, "event": "generate", "question_id": "q_3", "preceding": ["q_1", "q_2"]}
+{"pid": 49084, "event": "generate", "question_id": "q_4", "preceding": ["q_1", "q_2", "q_3"]}
+{"pid": 49084, "event": "generate", "question_id": "q_5", "preceding": ["q_1", "q_2", "q_3", "q_4"]}
+{"pid": 49203, "event": "generate", "question_id": "q_5", "preceding": ["q_1", "q_2", "q_3", "q_4"]}

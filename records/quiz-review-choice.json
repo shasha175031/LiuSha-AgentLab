@@ -1,0 +1,28 @@
+{
+  "case": "choice_1",
+  "bad": true,
+  "reviews": [
+    [
+      "正确答案标注有误：信息熵为 1，应选 C，而非 B（0.5）；解释与答案标注不一致。"
+    ],
+    []
+  ],
+  "issues": [],
+  "payload": {
+    "question_type": "choice",
+    "question": "二分类节点中正负例各占一半。以 2 为底，该节点的信息熵是多少？",
+    "options": {
+      "A": "0",
+      "B": "0.5",
+      "C": "1",
+      "D": "2"
+    },
+    "correct_answer": "C",
+    "explanation": "正、负例的概率均为 0.5，因此信息熵为 -0.5×log₂0.5-0.5×log₂0.5=1，所以应选 C。"
+  },
+  "error": null,
+  "seconds": 23.12,
+  "calls": 3,
+  "tokens": 2584,
+  "token_estimate": false
+}
